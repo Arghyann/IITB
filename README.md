@@ -1,0 +1,69 @@
+# Warehouse Management System: UI
+
+React + TypeScript (Vite, Tailwind, TanStack Query, Recharts) frontend for a 5x5 warehouse
+(A1 = transfer point, 24 storage cells). Talks to the Django REST API.
+
+- **API repository:** `<API_REPO_URL>` (setup in its `README.md`)
+- **UI repository:** `<UI_REPO_URL>`
+- **Hosted UI:** `<HOSTED_UI_URL>` · **Hosted API:** `<HOSTED_API_URL>` · **Login:** `<HOSTED_UI_URL>/login`
+- Docs: [DESIGN.md](DESIGN.md) · [AI_USAGE.md](AI_USAGE.md)
+
+Hosted demo accounts (passwords are given only in the submission form): `demo_admin`, `demo_auditor`, `demo_technician`.
+If the API is on a free tier or a small VM it may be slow on the first request after idle.
+
+## Runtimes
+Node.js 20+ (developed on 26). Python 3.12+ for the API (developed on 3.14).
+
+## Run locally
+```bash
+# 1. API (in the API repo)
+python -m venv .venv && source .venv/bin/activate && pip install -r requirements.txt
+export SQLITE_PATH=./db.sqlite3 CORS_ALLOWED_ORIGINS=http://127.0.0.1:5173
+export EVAL_ADMIN_PASSWORD=... EVAL_AUDITOR_PASSWORD=... EVAL_TECHNICIAN_PASSWORD=...   # your own disposable values
+python manage.py migrate --noinput && python manage.py seed_demo
+python manage.py runserver 127.0.0.1:8000 --noreload
+
+# 2. UI (this repo)
+npm install
+API_BASE_URL=http://127.0.0.1:8000 npm start          # http://127.0.0.1:5173
+```
+
+## Environment variables
+| Variable | Used by | Meaning |
+|---|---|---|
+| `API_BASE_URL` / `VITE_API_BASE_URL` / `REACT_APP_API_BASE_URL` | build/dev server | API origin baked into the bundle (first one set wins; default `http://127.0.0.1:8000`). |
+| `HOST`, `PORT` | `npm start` | Dev server bind address/port (defaults `127.0.0.1`, `5173`). |
+| `UI_BASE_URL` / `BASE_URL` | Playwright | URL of the running UI. |
+| `API_BASE_URL` | Playwright | API used for test data setup and API-level assertions. |
+| `EVAL_{ADMIN,AUDITOR,TECHNICIAN}_{USERNAME,PASSWORD}` | Playwright | Credentials of the seeded demo accounts. Passwords are required; usernames default to `demo_*`. |
+| `PLAYWRIGHT_JSON_OUTPUT_FILE` | Playwright | Where the full JSON report is written (default `report.json`). |
+
+See `.env.example` (placeholders only).
+
+## Tests
+Playwright end-to-end tests run against a **running** UI and API (no `webServer` is started).
+```bash
+npx playwright install chromium     # once
+export UI_BASE_URL=http://127.0.0.1:5173 API_BASE_URL=http://127.0.0.1:8000
+export EVAL_ADMIN_PASSWORD=... EVAL_AUDITOR_PASSWORD=... EVAL_TECHNICIAN_PASSWORD=...
+PLAYWRIGHT_JSON_OUTPUT_FILE=report.json npm test
+```
+**Recorded result** (local, Chromium, fresh SQLite DB seeded with `seed_demo`, run twice back to back):
+11 passed, 0 failed, 0 skipped (~50 s each run). Tests run serially because they share one 24-cell warehouse,
+use unique pallet data per run, and unload what they load.
+
+Coverage: technician load → map/count/detail → unload; conflict when another session takes the cell while the
+dialog is open; duplicate-barcode field error; API validation (A1, off-grid, quantity ≤ 0); auditor is read-only and
+sees the 7-day dashboard; technician blocked from dashboard/users in UI and API; auditor token and anonymous requests
+rejected by the API; bad-login message; shuttle page for all roles; admin creates a user who logs in and whose access
+is then revoked; a change in one session appears in another within 5 s.
+
+Not covered by Playwright: mobile viewport assertions (checked manually via screenshot), password-reset UI, role-change UI.
+Last-admin/self-demotion protection is covered by the API's Django tests.
+
+## Known limitations
+- Updates use 4-second polling, not websockets.
+- Tokens do not expire (they are revoked on logout, deactivation and password reset).
+- The shuttle is a stored record; status and battery are not editable in the UI.
+- Past days of the occupancy chart are synthetic seed data (see DESIGN.md).
+- No pagination on the pallet list (capped at 500 rows by the API).
