@@ -1,0 +1,44 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Theme tokens (space-separated RGB so Tailwind can apply alpha). Dark mirrors the Cloudflare dashboard. */
+:root {
+  color-scheme: light;
+  --bg: 250 250 250; --panel: 255 255 255; --elev: 244 244 245; --line: 228 228 231; --line2: 212 212 216;
+  --fg: 24 24 27; --muted: 82 82 91; --subtle: 140 140 150;
+  --accent: 0 81 195; --accent-fg: 255 255 255;
+  --ok: 22 163 74; --warn: 202 138 4; --err: 220 38 38; --brand: 243 128 32;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --bg: 0 0 0; --panel: 10 10 10; --elev: 23 23 23; --line: 38 38 38; --line2: 54 54 54;
+    --fg: 237 237 237; --muted: 163 163 163; --subtle: 115 115 115;
+    --accent: 22 115 255; --accent-fg: 255 255 255;
+    --ok: 34 197 94; --warn: 234 179 8; --err: 248 81 73; --brand: 246 130 31;
+  }
+}
+
+html, body, #root { height: 100%; }
+body { @apply bg-bg font-sans text-fg antialiased; font-feature-settings: "cv11", "ss01"; }
+
+@layer components {
+  .card { @apply rounded-xl border border-line bg-panel; }
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-lg border border-line2 bg-panel px-3.5 py-2 text-sm font-medium text-fg transition-colors hover:bg-elev disabled:cursor-not-allowed disabled:opacity-50; }
+  .btn-primary { @apply btn border-accent bg-accent text-accent-fg hover:bg-accent/90; }
+  .btn-danger { @apply btn border-err/60 text-err hover:bg-err/10; }
+  .btn-danger-solid { @apply btn border-err bg-err text-white hover:bg-err/90; }
+  .input { @apply w-full rounded-lg border border-line2 bg-bg px-3 py-2 text-sm text-fg outline-none transition placeholder:text-subtle focus:border-accent focus:ring-2 focus:ring-accent/30 disabled:opacity-60; }
+  .label { @apply mb-1.5 block text-sm font-medium text-fg; }
+  .th { @apply px-4 py-2.5 text-left text-xs font-medium uppercase tracking-wide text-subtle; }
+  .td { @apply px-4 py-3 align-middle; }
+  .chip { @apply inline-flex items-center gap-1.5 rounded-md border border-line2 px-2 py-0.5 text-xs font-medium text-fg; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}
+
+/* Recharts sets fill as an attribute, which cannot read CSS variables; theme the free-capacity bars here. */
+.bar-free path { fill: rgb(var(--subtle) / .45); }
