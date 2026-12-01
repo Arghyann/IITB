@@ -122,8 +122,8 @@ function FloorGrid({ map, selected, onSelect, active }: {
           const state = cell.type === "transfer" ? "Transfer" : cell.occupied ? "Occupied" : "Free";
           const target = active?.location === cell.location;
           const tone = cell.type === "transfer" ? "border-brand/50 bg-brand/[.07]"
-            : cell.occupied ? "border-accent/40 bg-accent/10 hover:border-accent/70" : "border-line bg-panel hover:border-line2 hover:bg-elev/60";
-          const dot = cell.type === "transfer" ? "bg-brand" : cell.occupied ? "bg-accent" : "bg-ok";
+            : cell.occupied ? "border-err/40 bg-err/10 hover:border-err/70" : "border-ok/35 bg-ok/[.06] hover:border-ok/60 hover:bg-ok/10";
+          const dot = cell.type === "transfer" ? "bg-brand" : cell.occupied ? "bg-err" : "bg-ok";
           return (
             <button key={cell.location} data-testid={`cell-${cell.location}`} data-state={state.toLowerCase()}
               aria-label={`${cell.location} ${state}${cell.pallet ? ` pallet ${cell.pallet.pallet_number}` : ""}`}
@@ -256,7 +256,7 @@ export default function MapPage() {
         <Panel title="Floor 1" aside={
           <ul aria-label="Legend" className="flex flex-wrap gap-x-3.5 gap-y-1 text-xs text-muted">
             <li className="flex items-center gap-1.5"><span className="h-2 w-2 rounded-full bg-ok" />Free</li>
-            <li className="flex items-center gap-1.5"><span className="h-2 w-2 rounded-full bg-accent" />Occupied</li>
+            <li className="flex items-center gap-1.5"><span className="h-2 w-2 rounded-full bg-err" />Occupied</li>
             <li className="flex items-center gap-1.5"><span className="h-2 w-2 rounded-full bg-brand" />A1 transfer</li>
           </ul>}>
           <div className="p-4 sm:p-5">
