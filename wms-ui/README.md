@@ -18,6 +18,15 @@ Full-stack Warehouse Management System for a single 5×5 automated shuttle floor
 - **Role-based views:** Backend- and UI-enforced access for **Admin** (full access + user creation, role updates, password resets, and access revocation), **Auditor** (read-only map, 7-day occupancy chart, stored-pallet table, and recent operations), and **Technician** (load/unload and shuttle view).
 - **Shuttle status & deployment:** Database-backed shuttle telemetry (`SHUTTLE-01`), React SPA deployed on Cloudflare Workers (`wrangler.jsonc`), and Django REST API deployed via GitHub Actions over Cloudflare Tunnel.
 
+## Deployment & verification
+- **Hosted architecture:** The UI builds with Vite (`API_BASE_URL=https://s6.aryanmane.xyz`) and is served from Cloudflare Workers (`wrangler.jsonc`). The API runs under Gunicorn + systemd (`deploy/wms-api.service`) on a Debian VM with persistent disk SQLite (`/srv/wms-data/db.sqlite3`) and is exposed over HTTPS via Cloudflare Tunnel.
+- **CI/CD & repository setup:** Developed in a monorepo (`deploy-api.yml` for automated Django tests + rsync/SSH deploy over Cloudflare Tunnel; Cloudflare Workers Git build for the UI), then split cleanly at the root of `wns-api` and `wns-web` with commit history preserved.
+- **Verification steps performed:**
+  1. Ran the API suite (`python manage.py test`) — 14/14 tests passed.
+  2. Verified TypeScript + production bundle (`npm run build`) and ran all 11 Playwright E2E tests against a freshly migrated and `seed_demo`-populated SQLite DB — 11/11 passed.
+  3. Smoke-tested the live hosted API (`https://s6.aryanmane.xyz`) and live hosted UI (`https://wms-ui.aryanmane2016.workers.dev/login`) in headless Chromium: login for all three roles, CORS, role restrictions (`403`/`401`), load/unload round-trips, and dashboard charts/counts.
+  4. Updated the map cell and legend styling so free cells render green and occupied cells render red alongside text labels, then re-ran `npm run build` and all 11 Playwright tests before pushing.
+
 ## Runtimes
 Node.js 20+ (developed on 26). Python 3.12+ for the API (developed on 3.14).
 
