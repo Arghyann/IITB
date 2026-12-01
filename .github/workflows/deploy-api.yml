@@ -20,7 +20,7 @@ jobs:
     needs: test
     runs-on: ubuntu-latest
     env:
-      SSH_HOST: ${{ vars.SSH_HOST }}   # e.g. ghv6.aryanmane.xyz
+      SSH_HOST: ${{ secrets.SSH_HOST }}
     steps:
       - uses: actions/checkout@v4
       - name: Set up SSH over Cloudflare Tunnel
