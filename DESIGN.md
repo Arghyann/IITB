@@ -13,6 +13,12 @@ React SPA (Vite)  --HTTPS/JSON, Authorization: Token-->  Django REST Framework  
 - **Frontend**: pages Login, Map, Shuttle, Dashboard, Users. TanStack Query polls `map`, `shuttle` and `dashboard`
   every 4 s (requirement: ≤ 5 s). Mutations write the returned map straight into the cache so the acting user
   sees the result immediately.
+- **UI style:** a Cloudflare-dashboard-inspired shell (sidebar, breadcrumbs, bordered panels, light/dark from the OS).
+  Each load/unload is shown as a staged pipeline like a Cloudflare build: *Validating → Palletizing → Transit → Storing*
+  (unload: *Validating → Dispatching → Retrieving → Returning*). Only **Validating** is the real API request; the API
+  completes the move atomically, so the later stages are a short client-side visualisation (scaled by the A1-to-cell
+  distance, near-instant with reduced motion) while a shuttle marker drives across the floor grid. The operation list
+  is per browser session and is not stored on the server.
 - **Data**: `User(role)`, `Pallet`, `Shuttle`, `OccupancySnapshot`, `OperationLog`.
   Pallets are never deleted: unload sets `status=removed`, clears `location`, keeps `last_location`. This preserves
   history for the auditor.
