@@ -3,8 +3,8 @@
 React + TypeScript (Vite, Tailwind, TanStack Query, Recharts) frontend for a 5x5 warehouse
 (A1 = transfer point, 24 storage cells). Talks to the Django REST API.
 
-- **API repository:** `<API_REPO_URL>` (setup in its `README.md`)
-- **UI repository:** `<UI_REPO_URL>`
+- **API repository:** https://github.com/Arghyann/wns-api (setup in its `README.md`)
+- **UI repository:** https://github.com/Arghyann/wns-web
 - **Hosted UI:** `<HOSTED_UI_URL>` · **Hosted API:** `<HOSTED_API_URL>` · **Login:** `<HOSTED_UI_URL>/login`
 - Docs: [DESIGN.md](DESIGN.md) · [AI_USAGE.md](AI_USAGE.md)
 
