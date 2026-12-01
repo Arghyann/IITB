@@ -5,7 +5,7 @@ React + TypeScript (Vite, Tailwind, TanStack Query, Recharts) frontend for a 5x5
 
 - **API repository:** https://github.com/Arghyann/wns-api (setup in its `README.md`)
 - **UI repository:** https://github.com/Arghyann/wns-web
-- **Hosted UI:** `<HOSTED_UI_URL>` · **Hosted API:** `<HOSTED_API_URL>` · **Login:** `<HOSTED_UI_URL>/login`
+- **Hosted UI:** https://wms-ui.aryanmane2016.workers.dev · **Hosted API:** https://s6.aryanmane.xyz · **Login:** https://wms-ui.aryanmane2016.workers.dev/login
 - Docs: [DESIGN.md](DESIGN.md) · [AI_USAGE.md](AI_USAGE.md)
 
 Hosted demo accounts (passwords are given only in the submission form): `demo_admin`, `demo_auditor`, `demo_technician`.

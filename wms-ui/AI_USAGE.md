@@ -17,7 +17,7 @@ command, the API unit tests and the Playwright suite, and drafted this documenta
   error parser was adjusted to the API's actual error shape (`detail` plus a top-level `field`) so the
   occupied-location error lands on the correct form field.
 
-**Remaining uncertainty**
-- The hosted deployment, Postgres behaviour, and Django versions other than 6.0 have not been tested.
+- **Verification & repo split (Antigravity):** ran all 14 Django API tests, `tsc --noEmit && vite build`, and all 11 Playwright E2E tests locally; verified live hosted UI (`wms-ui.aryanmane2016.workers.dev`) and API (`s6.aryanmane.xyz`) login, map, shuttle, dashboard, role enforcement, and load/unload operations; split `wms-api` and `wms-ui` into the two public submission repos.
 
-<!-- Author: edit this file to reflect your own review and understanding before submitting. -->
+**Remaining uncertainty**
+- Postgres behaviour and Django versions other than 6.0 have not been tested (both local and hosted VM deployments use SQLite).
