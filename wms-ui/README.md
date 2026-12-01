@@ -11,6 +11,13 @@ React + TypeScript (Vite, Tailwind, TanStack Query, Recharts) frontend for a 5x5
 Hosted demo accounts (passwords are given only in the submission form): `demo_admin`, `demo_auditor`, `demo_technician`.
 If the API is on a free tier or a small VM it may be slow on the first request after idle.
 
+## Overview
+Full-stack Warehouse Management System for a single 5×5 automated shuttle floor (`A1` transfer point + 24 storage locations `A–E` × `1–5`):
+- **Live warehouse map:** Responsive desktop/mobile grid showing free (green), occupied (red), and `A1` transfer states with text indicators, pallet detail drawer, and 4-second polling for cross-session updates.
+- **Load & unload workflows:** Validated pallet entry (`pallet_number`, `barcode`, item, quantity, destination) and one-click unload via `A1`, backed by atomic database transactions (`select_for_update` + partial unique constraints) so concurrent conflicts return clean `409` errors.
+- **Role-based views:** Backend- and UI-enforced access for **Admin** (full access + user creation, role updates, password resets, and access revocation), **Auditor** (read-only map, 7-day occupancy chart, stored-pallet table, and recent operations), and **Technician** (load/unload and shuttle view).
+- **Shuttle status & deployment:** Database-backed shuttle telemetry (`SHUTTLE-01`), React SPA deployed on Cloudflare Workers (`wrangler.jsonc`), and Django REST API deployed via GitHub Actions over Cloudflare Tunnel.
+
 ## Runtimes
 Node.js 20+ (developed on 26). Python 3.12+ for the API (developed on 3.14).
 
